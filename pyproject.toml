@@ -1,3 +1,11 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]          # искать в корне проекта
+include = ["src"]
+
 [project]
 name = "framework-ecosystem"
 version = "0.1.0"
@@ -22,3 +30,5 @@ dev = [
 [tool.pytest.ini_options]
 asyncio_mode = "auto"                      # тесты без @pytest.mark.asyncio
 asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+python_files = "test_*.py"
