@@ -21,7 +21,17 @@ secrets/
 
 # databases
 db.sqlite3
+data/
 
 # IDE files
 .idea/
 .vscode/
+
+# Тесты и инструменты качества
+.pytest_cache/
+.ruff_cache/
+
+# Docker-файлы (не нужны внутри образа)
+Dockerfile
+docker-compose*.yml
+.dockerignore

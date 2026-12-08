@@ -6,6 +6,9 @@ build-backend = "setuptools.build_meta"
 where = ["."]          # искать в корне проекта
 include = ["src"]
 
+[tool.setuptools]
+py-modules = ["fastapiservice"]          # ← одиночный модуль в корне
+
 [project]
 name = "framework-ecosystem"
 version = "0.1.0"
@@ -13,10 +16,13 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "aiofiles>=25.1.0",
     "asyncio>=4.0.0",
     "dataclasses>=0.8",
     "datetime>=6.0",
+    "fastapi[standard]>=0.165.0",
     "httpx>=0.28.1",
+    "pandas>=3.1.2",
     "rich>=15.0.0",
     "tenacity>=9.2.1",
 ]
@@ -25,6 +31,7 @@ dependencies = [
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
@@ -32,3 +39,6 @@ asyncio_mode = "auto"                      # тесты без @pytest.mark.asyn
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 python_files = "test_*.py"
+
+[project.scripts]
+fr-ec-cli = "main:app"
