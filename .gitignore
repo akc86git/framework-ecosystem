@@ -13,11 +13,12 @@ venv/
 .venv/
 
 # Secrets
+secrets/
 .env
 .env.*
+!.env.example
 *.pem
 *.key
-secrets/
 
 # databases
 db.sqlite3
@@ -35,3 +36,7 @@ data/
 Dockerfile
 docker-compose*.yml
 .dockerignore
+
+# Jupiter Notebooks
+*.ipynb
+notebooks
